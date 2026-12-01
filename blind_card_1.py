@@ -1,32 +1,19 @@
 # -*- coding: utf-8 -*-
 """
-blind_card_1.py —— 盲写卡 #1（新训练协议：20 分钟，不看任何旧代码，从零写）
+blind_card_1.py —— 编码练习 #1：不借助参考代码，从零实现块统计函数
 
-规则（先读再动手）：
-  1. 不许翻看 structured_output_demo.py / agent_demo.py / 手册
-  2. 卡住了先在纸上用中文写"这一步我想干嘛"，再翻译成代码
-  3. 20 分钟写不完就停，把写到哪里了发我——半成品也是有效训练
-  4. 写完自己跑测试，全过 = 自己判合格
+训练目标：脱离参考代码独立起笔，检验遍历 / len / f-string / 切片 / 字典构建的掌握度。
 
-任务：写一个函数 summarize_chunks(chunks)
-  输入：chunks 是一个列表，里面每个元素是字典，有三个键：
-        {"id": 块号, "page": 页码, "text": 原文}
-  输出：一个字典，包含三个键：
-        "total_chars"  → 所有块的 text 字数总和
-        "longest_id"   → 字数最多的那块的 id（并列时取先出现的）
-        "preview"      → 最长块的预览，格式："块{id}：{text 的前 20 字}……"
+任务：实现 summarize_chunks(chunks)
+  输入：chunks 为字典列表，每项形如 {"id": 块号, "page": 页码, "text": 原文}
+  输出：字典，包含三个键：
+        "total_chars"  → 所有块的 text 字符数总和
+        "longest_id"   → 字数最多的块的 id（并列时取先出现的）
+        "preview"      → 最长块预览，格式："块{id}：{text 前 20 字}……"
 
-中文三步提示（每步一行，照着翻译就行）：
-  第 1 步：遍历 chunks，累加每个 text 的长度，同时记录"目前最长"的是哪块
-  第 2 步：用 f-string 拼 preview（取 text 前 20 个字符用切片 [:20]）
-  第 3 步：把三个结果装进一个字典，return 出去
-
-跑法：
+用法：
     D:\\python3147\\python.exe blind_card_1.py
 """
-
-
-# ========== 在下面从零写你的函数（这是你唯一能写的地方）==========
 
 
 def summarize_chunks(chunks):
@@ -34,15 +21,15 @@ def summarize_chunks(chunks):
     longest_id = 0
     longest_text = ""
     for chunk in chunks:
-        if len(chunk["text"]) > len(longest_text) :
+        if len(chunk["text"]) > len(longest_text):
             longest_id = chunk["id"]
             longest_text = chunk["text"]
         total_chars += len(chunk["text"])
     preview = f"块{longest_id}：{longest_text[:20]}……"
-    return {"total_chars": total_chars,"longest_id": longest_id, "preview": preview}
+    return {"total_chars": total_chars, "longest_id": longest_id, "preview": preview}
 
 
-# ========== 以下是测试，写完直接跑，不许改 ==========
+# ========== 测试 ==========
 
 if __name__ == "__main__":
     chunks = [
@@ -57,4 +44,4 @@ if __name__ == "__main__":
     assert r["preview"].startswith("块1："), f"preview 格式不对：{r['preview']}"
     assert r["preview"].endswith("……"), "preview 结尾要有省略号"
     print("盲写卡 #1：全部测试通过 ✓")
-    print(f"你的结果：{r}")
+    print(f"结果：{r}")
