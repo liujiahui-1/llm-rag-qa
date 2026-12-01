@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-validate_demo.py —— 结构化输出第二课：程序当质检员
+validate_demo.py —— 模型输出校验：程序当质检员
 
-背景（昨晚的发现）：
+背景（实测中发现的现象）：
   模型一边回答"材料里没有食堂关门的信息"，一边 confidence 给了 high。
   模型自报的置信度不可全信 → 模型输出之后，必须有一道程序质检。
 
@@ -13,11 +13,11 @@ validate_demo.py —— 结构化输出第二课：程序当质检员
 用法：
     D:\\python3147\\python.exe validate_demo.py
 
-复用昨晚的成果：直接 import 昨天写的 ask_structured，一行不重写。
+复用 structured_output_demo 的 ask_structured，一行不重写。
 """
 import json
 
-from structured_output_demo import ask_structured  # 复用昨晚整个链路
+from structured_output_demo import ask_structured  # 复用结构化输出整条链路
 
 REQUIRED = ["answer", "sources", "confidence"]  # 质检清单：必须有这三个字段
 
@@ -46,7 +46,7 @@ def validate(data):
 if __name__ == "__main__":
     questions = [
         "转专业需要满足什么条件？",   # 有答案 → 应该通过质检
-        "学校食堂几点关门？",         # 没答案 → 昨晚它 confidence 给了 high，看今天质检抓不抓得住
+        "学校食堂几点关门？",         # 没答案 → 实测中模型自报过 high，看质检抓不抓得住
     ]
     for q in questions:
         print("=" * 62)

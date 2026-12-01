@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-agent_demo.py —— P1 第 6 项：Agent 基础（ReAct 循环，手写版）
+agent_demo.py —— Agent 基础（ReAct 循环，手写版）
 
-前两课的合体：
-  Function Calling 教了"模型会点单"（要工具）
-  结构化输出教了"模型交规整的 JSON"
+组件关系：
+  Function Calling 解决"要不要用工具"（模型会点单）
+  结构化输出 解决"答案按什么格式交"
   Agent = 把两者拼起来：模型每轮交一个 JSON，里面写着【想法 + 决定】，
           程序照着执行，把结果喂回去，循环到模型说"干完了"为止。
 
@@ -12,7 +12,7 @@ agent_demo.py —— P1 第 6 项：Agent 基础（ReAct 循环，手写版）
 
 跟 fc_demo 的区别：
   fc_demo 用的是 API 的"官方点单通道"（tool_calls 字段）
-  这里是我们自己用 JSON 规定思考格式——面试可以说出两种实现，加分。
+  这里是我们自己用 JSON 规定思考格式，属于同一问题的另一种实现方式。
 
 用法：
     D:\\python3147\\python.exe agent_demo.py
@@ -20,7 +20,7 @@ agent_demo.py —— P1 第 6 项：Agent 基础（ReAct 循环，手写版）
 观察三件事：
   1. 简单问题，模型几轮就 finish？
   2. 对比类问题（要查两个主题），模型会不会自己分两步检索？
-  3. thought 里模型写的小算盘长什么样
+  3. thought 里模型的思考内容长什么样
 """
 import json
 import os
@@ -49,7 +49,7 @@ SYSTEM_PROMPT = (
 
 
 def chat(messages):
-    """发一轮对话，强制 JSON 返回（昨晚学的 response_format 直接复用）"""
+    """发一轮对话，强制 JSON 返回（复用 structured_output_demo 的 response_format）"""
     load_dotenv(ROOT / ".env")
     api_key = os.getenv("DEEPSEEK_API_KEY")
     resp = requests.post(
@@ -81,7 +81,7 @@ def run_agent(question):
 
         if data["action"] == "finish":
             print(f"[第 {turn} 轮] 干完了！最终回答：{data['final_answer']}")
-            return  # return：函数到这里结束（你已经在 return result 里见过它）
+            return  # 函数到这里结束
 
         # ===== TODO 1：真去检索，把结果拼成观察文本 =====
         hits, scores = retrieve(data["action_input"])

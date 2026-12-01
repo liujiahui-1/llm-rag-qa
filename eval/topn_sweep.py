@@ -3,7 +3,7 @@
 
 为什么做这个实验：
     rerank.py 里 TOP_N = 6 是照业界经验拍的，没验证过。
-    面试官一定会追问一句「为什么是 6？取 3 会怎样？取满 15 呢？」
+    参数选择需要回答「为什么是 6？取 3 会怎样？取满 15 呢？」
     这个脚本把 3 / 6 / 10 / 15 四档一次跑完，用数字回答，不靠感觉。
 
 四个档位的含义（语料一共 15 块）：
@@ -42,7 +42,7 @@ def main():
     n_chunks = len(chunks)
 
     print(f"\n语料 {n_chunks} 块 · 评测集 {n} 题 · 四个档位 {CANDIDATES}")
-    print(f"预计 rerank 请求 {n * len(CANDIDATES)} 次，要等 3–5 分钟，别以为卡住了")
+    print(f"预计 rerank 请求 {n * len(CANDIDATES)} 次，约需 3–5 分钟")
     print("-" * 78)
 
     print("先算一次两路召回 + RRF 融合（只算一遍，后面四档复用，省 API 调用）")

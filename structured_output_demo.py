@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-structured_output_demo.py —— P1 第5项后半段：结构化输出（Structured Output）
+structured_output_demo.py —— 结构化输出（Structured Output）
 
-上一课 Function Calling：模型"点单"要不要查资料（决定 action）
-这一课结构化输出：模型交回来的是一张"填好格子的表"（规定 answer 的格式）
+Function Calling：模型"点单"要不要查资料（决定 action）
+结构化输出：模型交回来的是一张"填好格子的表"（规定 answer 的格式）
 
 生活比喻：
   Function Calling = 服务员问你要不要加菜，你点单
@@ -12,7 +12,7 @@ structured_output_demo.py —— P1 第5项后半段：结构化输出（Structu
 为什么要这个？
   RAG 的答案要进数据库、要显示在前端，不能是一段散文。
   前端要的是规整的 JSON：{"answer": "...", "sources": [1,3], "confidence": "high"}
-  面试时说"我的输出是结构化 JSON，程序能直接解析"，比"模型返回一段文本"专业一个层级。
+  结构化 JSON 可被程序直接解析、入库和展示，这是它相对自由文本的核心价值。
 
 用法：
     D:\\python3147\\python.exe structured_output_demo.py
@@ -95,5 +95,5 @@ if __name__ == "__main__":
             print(f"解析成功：answer={data['answer']!r}")
             print(f"          sources={data['sources']}  confidence={data['confidence']}")
         except Exception as e:
-            print(f"解析失败：{e} —— 说明模型没按格式交，这正是第2道口述题要防的情况")
+            print(f"解析失败：{e} —— 模型未按约定格式返回，这正是输出校验环节要兜底的情况")
         print()

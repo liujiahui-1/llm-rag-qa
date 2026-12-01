@@ -3,7 +3,7 @@
 explain_prompt.py —— 把 step3_ask.py 拆开看，一步一打印
 
 四段演示：
-  1. 拼 Prompt：一块一块拼给你看（像填请假条模板）
+  1. 拼 Prompt：逐块拼装（类似模板填充）
   2. 发出去的请求长什么样（像填寄件单）
   3. 收回来的 JSON 怎么一层层拆出答案（像拆快递套娃）
   4. 温度实验：同一个问题，低温 vs 高温，看模型稳不稳
@@ -50,7 +50,7 @@ scores = mat @ q
 top = np.argsort(scores)[::-1][:3]
 
 print(f"问题：{Q}")
-print("\n检索（step2 的活，你已经学过，一行带过）——捞出 3 块：")
+print("\n检索（复用 step2 的向量检索）——捞出 3 块：")
 for rank, i in enumerate(top, 1):
     c = chunks[i]
     print(f"   材料{rank}：第 {c['page']} 页，开头「{c['text'][:18]}...」")

@@ -43,5 +43,5 @@ if __name__ == "__main__":
     assert r["longest_id"] == 1, f"longest_id 不对，现在是 {r['longest_id']}"
     assert r["preview"].startswith("块1："), f"preview 格式不对：{r['preview']}"
     assert r["preview"].endswith("……"), "preview 结尾要有省略号"
-    print("盲写卡 #1：全部测试通过 ✓")
+    print("编码练习 #1：全部测试通过 ✓")
     print(f"结果：{r}")
